@@ -60,6 +60,7 @@
         <ResourceInclude Source="/Controls/ComboBoxItem.axaml"/>
         <ResourceInclude Source="/Controls/ListBox.axaml"/>
         <ResourceInclude Source="/Controls/ListBoxItem.axaml"/>
+        <ResourceInclude Source="/Controls/LinkButton.axaml"/>
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>
