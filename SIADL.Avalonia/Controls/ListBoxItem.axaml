@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Design.PreviewWith>
-    <Border Padding="0">
+    <!--<Border Padding="0">
       <ListBox>
         <ListBoxItem IsEnabled="False">Disabled</ListBoxItem>
         <ListBoxItem Background="#66000000"
@@ -10,7 +10,7 @@
         </ListBoxItem>
         <ListBoxItem>Test</ListBoxItem>
       </ListBox>
-    </Border>
+    </Border>-->
   </Design.PreviewWith>
   <Thickness x:Key="ListBoxItemPadding">12,9,12,12</Thickness>
   

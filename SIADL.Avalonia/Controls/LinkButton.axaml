@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Design.PreviewWith>
-    <Button>Hello world</Button>
+ <!--   <Button>Hello world</Button>-->
   </Design.PreviewWith>
 
   <!-- Add Resources Here -->
