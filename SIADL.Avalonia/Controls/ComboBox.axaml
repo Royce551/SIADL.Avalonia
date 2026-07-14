@@ -26,7 +26,6 @@
 
   <Thickness x:Key="ComboBoxPadding">12,5,0,7</Thickness>
   <Thickness x:Key="ComboBoxEditableTextPadding">11,5,32,6</Thickness>
-  <x:Double x:Key="ComboBoxMinHeight">32</x:Double>
 
   <ControlTheme x:Key="{x:Type ComboBox}" TargetType="ComboBox">
     <Setter Property="Padding" Value="5,2,25,2" />
@@ -39,7 +38,6 @@
     <Setter Property="CornerRadius" Value="3" />
     <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
     <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-    <Setter Property="MinHeight" Value="{DynamicResource ComboBoxMinHeight}" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="HorizontalAlignment" Value="Left" />
@@ -111,10 +109,10 @@
                    InheritsTransform="True">
               <Border x:Name="PopupBorder"
                       Background="{DynamicResource ControlColor}"
-                      BorderBrush="{DynamicResource ControlColor}"
+                      BorderBrush="{DynamicResource PrimaryTextColor}"
                       BorderThickness="1"
                       Margin="0,5,0,0"
-                      Padding="4,6,4,6"
+                      Padding="1"
                       HorizontalAlignment="Stretch"
                       CornerRadius="3">
                 <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"

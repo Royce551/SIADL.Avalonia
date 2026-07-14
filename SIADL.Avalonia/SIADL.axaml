@@ -55,9 +55,11 @@
         <ResourceInclude Source="/Controls/Button.axaml"/>
         <ResourceInclude Source="/Controls/TextBox.axaml"/>
         <ResourceInclude Source="/Controls/CheckBox.axaml"/>
+        <ResourceInclude Source="/Controls/MenuItem.axaml"/>
         <ResourceInclude Source="/Controls/RadioButton.axaml"/>
         <ResourceInclude Source="/Controls/ComboBox.axaml"/>
         <ResourceInclude Source="/Controls/ComboBoxItem.axaml"/>
+        <ResourceInclude Source="/Controls/ContextMenu.axaml"/>
         <ResourceInclude Source="/Controls/ListBox.axaml"/>
         <ResourceInclude Source="/Controls/ListBoxItem.axaml"/>
         <ResourceInclude Source="/Controls/LinkButton.axaml"/>
