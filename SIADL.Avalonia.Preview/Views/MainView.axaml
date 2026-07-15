@@ -108,6 +108,8 @@
                 <ListBoxItem>Test</ListBoxItem>
               </ListBox>
             </StackPanel>
+            <Slider Width="200"/>
+            <Slider Height="100" Orientation="Vertical"/>
           </WrapPanel>
         </StackPanel>
 

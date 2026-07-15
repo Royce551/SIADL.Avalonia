@@ -64,7 +64,7 @@
               <Path Name="PART_ChevronPath"
                     Stretch="Uniform"
                     Width="8"
-                    Height="16"
+                    Height="14"
                     Data="{StaticResource MenuItemChevronPathData}"
                     Fill="{DynamicResource MenuFlyoutSubItemChevron}"
                     Margin="{DynamicResource MenuFlyoutItemChevronMargin}"
