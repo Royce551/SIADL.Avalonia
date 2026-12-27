@@ -152,12 +152,9 @@
 								x:Name="VerticalTemplate"
 								MinWidth="{DynamicResource SliderVerticalWidth}"
 								RowDefinitions="*,Auto,Auto">
-									<Grid.ColumnDefinitions>
-										<ColumnDefinition Width="Auto" />
-									</Grid.ColumnDefinitions>
 									<Track
 									Name="PART_Track"
-									Grid.Column="1"
+									HorizontalAlignment="Center"
 									Grid.RowSpan="3"
 									Minimum="{TemplateBinding Minimum}"
 									Maximum="{TemplateBinding Maximum}"
@@ -169,7 +166,6 @@
 											Name="PART_DecreaseButton"
 											Theme="{StaticResource SeekbarSliderVerticalRepeatButton}"
 											Background="{TemplateBinding Foreground}"
-											Width="10"
 											Focusable="False"/>
 										</Track.DecreaseButton>
 										<Track.IncreaseButton>
@@ -177,7 +173,6 @@
 											Name="PART_IncreaseButton"
 											Theme="{StaticResource SeekbarSliderVerticalRepeatButton}"
 											Background="{TemplateBinding Background}"
-											Width="10"
 											Focusable="False"/>
 										</Track.IncreaseButton>
 										<Thumb

@@ -63,6 +63,7 @@
         <ResourceInclude Source="/Controls/Separator.axaml"/>
         <ResourceInclude Source="/Controls/CheckBox.axaml"/>
         <ResourceInclude Source="/Controls/MenuItem.axaml"/>
+        <ResourceInclude Source="/Controls/Menu.axaml"/>
         <ResourceInclude Source="/Controls/RadioButton.axaml"/>
         <ResourceInclude Source="/Controls/ComboBox.axaml"/>
         <ResourceInclude Source="/Controls/ComboBoxItem.axaml"/>
