@@ -46,7 +46,7 @@
           </TextBlock>
           <WrapPanel>
             <StackPanel Spacing="5">
-              <TextBlock Text="Buttons" FontWeight="Bold"/>
+              <TextBlock Text="Buttons" FontSize="16" FontWeight="Bold"/>
               <Button ToolTip.Tip="This is a tooltip!">Enabled</Button>
               <Button ToolTip.Tip="This is a super super super super super super super super long tooltip! It should wrap.">Enabled</Button>
               <Button Classes="controlcolored" Content="Enabled">
@@ -65,29 +65,29 @@
               <Button Theme="{StaticResource LinkButton}">Hello!</Button>
             </StackPanel>
             <StackPanel Margin="10,0,0,0" Spacing="5">
-              <TextBlock Text="Text Boxes" FontWeight="Bold"/>
+              <TextBlock Text="Text Boxes" FontSize="16" FontWeight="Bold"/>
               <TextBox/>
               <TextBox PlaceholderText="Text box with watermark"/>
               <TextBox PlaceholderText="Disabled" IsEnabled="False"/>
-              <TextBlock Text="Dialogs" FontWeight="Bold"/>
+              <TextBlock Text="Dialogs" FontSize="16" FontWeight="Bold"/>
               <Button Click="ShowMessageDialog">Message dialog</Button>
               <Button Click="ShowTextInputDialog">Text input dialog</Button>
             </StackPanel>
             <StackPanel Margin="10,0,0,0" Spacing="5">
-              <TextBlock Text="Checkboxes" FontWeight="Bold"/>
+              <TextBlock Text="Checkboxes" FontSize="16" FontWeight="Bold"/>
               <CheckBox>Hey nyaa</CheckBox>
               <CheckBox IsChecked="True">Hey nyaa</CheckBox>
               <CheckBox IsChecked="True" IsEnabled="False">Disabled</CheckBox>
             </StackPanel>
             <StackPanel Margin="10,0,0,0" Spacing="5">
-              <TextBlock Text="Radio Buttons" FontWeight="Bold"/>
+              <TextBlock Text="Radio Buttons" FontSize="16" FontWeight="Bold"/>
               <RadioButton>Option 1</RadioButton>
               <RadioButton IsChecked="True">Option 2</RadioButton>
               <RadioButton GroupName="a" IsEnabled="False">Disabled Option 1</RadioButton>
               <RadioButton GroupName="a" IsChecked="True" IsEnabled="False">Disabled Option 2</RadioButton>
             </StackPanel>
             <StackPanel Margin="10,0,0,0" Spacing="5">
-              <TextBlock Text="Combo Boxes" FontWeight="Bold"/>
+              <TextBlock Text="Combo Boxes" FontSize="16" FontWeight="Bold"/>
               <ComboBox SelectedIndex="0">
                 <ComboBoxItem>Option 1</ComboBoxItem>
                 <ComboBoxItem>Option 2</ComboBoxItem>
