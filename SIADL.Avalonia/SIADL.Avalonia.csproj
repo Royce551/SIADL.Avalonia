@@ -4,6 +4,14 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <PackageId>SIADL.Avalonia</PackageId>
+    <Version>2.0.0</Version>
+    <Authors>Squid Grill</Authors>
+    <Description>SIADL theme, controls, and dialogs for Avalonia.</Description>
+    <RepositoryUrl>https://github.com/Royce551/SIADL.Avalonia</RepositoryUrl>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>avalonia;theme;controls;ui</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

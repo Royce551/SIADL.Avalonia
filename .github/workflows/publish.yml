@@ -1,0 +1,79 @@
+name: Build and publish SIADL.Avalonia
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Choose package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "::error::Expected a release tag such as v2.0.0 or v2.1.0-beta.1"
+              exit 1
+            fi
+            echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+          else
+            base=$(dotnet msbuild SIADL.Avalonia/SIADL.Avalonia.csproj -getProperty:Version)
+            echo "VERSION=$base-ci.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build solution and pack library
+        run: |
+          dotnet build SIADL.Avalonia.sln -c Release -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true
+          dotnet pack SIADL.Avalonia/SIADL.Avalonia.csproj -c Release --no-build -p:Version="$VERSION" -o artifacts
+
+      - name: Check package contents
+        run: |
+          package="artifacts/SIADL.Avalonia.$VERSION.nupkg"
+          unzip -t "$package"
+          for file in lib/net10.0/SIADL.Avalonia.dll lib/net10.0/{nl,vi}/SIADL.Avalonia.resources.dll; do
+            unzip -Z1 "$package" "$file"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuget-package
+          path: artifacts/*.nupkg
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-package
+          path: artifacts
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Publish verified package
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
