@@ -11,26 +11,32 @@
     <Setter Property="FontSize" Value="16"/>
   </Style>
 
+  <Style Selector="Button.controlcolored">
+    <Setter Property="Background" Value="{DynamicResource AccentColor}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextColorOverAccent}" />
+  </Style>
+
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="PrimaryTextColor" Color="Black"/>
-          <SolidColorBrush x:Key="SecondaryTextColor" Color="#525252"/>
-          <SolidColorBrush x:Key="BackgroundColor" Color="#FFFFFF"/>
-          <SolidColorBrush x:Key="SecondaryColor" Color="#f2f2f2"/>
+          <SolidColorBrush x:Key="PrimaryTextColor" Color="#000000"/>
+          <SolidColorBrush x:Key="SecondaryTextColor" Color="#56616B"/>
+          <SolidColorBrush x:Key="BackgroundColor" Color="#FAFBFC"/>
+          <SolidColorBrush x:Key="SecondaryColor" Color="#F0F3F5"/>
           <SolidColorBrush x:Key="SecondaryColorOverAcrylic" Color="#7ff2f2f2"/>
-          <SolidColorBrush x:Key="ForegroundColor" Color="#e6e6e6"/>
-          <SolidColorBrush x:Key="ControlColor" Color="#A1A1A1"/>
+          <SolidColorBrush x:Key="ForegroundColor" Color="#E3E9ED"/>
+          <SolidColorBrush x:Key="ControlColor" Color="#ADB9C2"/>
 
-          <SolidColorBrush x:Key="AccentColor" Color="#FF338BC1"/>
-          <SolidColorBrush x:Key="AccentColorHigh" Color="#5EA7D4"/>
+          <SolidColorBrush x:Key="AccentColor" Color="#236F9D"/>
+          <SolidColorBrush x:Key="AccentColorHigh" Color="#1C608A"/>
           <LinearGradientBrush x:Key="AccentGradientColor" EndPoint="0,0.5" StartPoint="1, 0.5">
             <GradientStop Color="#FF338BC1" Offset="0"/>
             <GradientStop Color="#FF69B578" Offset="1"/>
           </LinearGradientBrush>
-          <SolidColorBrush x:Key="PrimaryTextColorOverAccent" Color="Black"/>
-          <SolidColorBrush x:Key="SecondaryTextColorOverAccent" Color="#DADADA"/>
+          <SolidColorBrush x:Key="PrimaryTextColorOverAccent" Color="#FFFFFF"/>
+          <SolidColorBrush x:Key="SecondaryTextColorOverAccent" Color="#E3EEF5"/>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="PrimaryTextColor" Color="White"/>
@@ -65,6 +71,8 @@
         <ResourceInclude Source="/Controls/ListBoxItem.axaml"/>
         <ResourceInclude Source="/Controls/LinkButton.axaml"/>
         <ResourceInclude Source="/Controls/Slider.axaml"/>
+        <ResourceInclude Source="/Controls/ToolTip.axaml"/>
+        <ResourceInclude Source="/Controls/FlyoutPresenter.axaml"/>
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>

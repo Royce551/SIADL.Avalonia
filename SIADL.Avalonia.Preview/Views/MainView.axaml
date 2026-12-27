@@ -12,14 +12,6 @@
     <vm:MainViewModel />
   </Design.DataContext>
 
-  <UserControl.Styles>
-    <Style Selector="Button.controlcolored">
-      <Setter Property="Background" Value="{DynamicResource AccentColor}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}" />
-      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextColorOverAccent}" />
-    </Style>
-  </UserControl.Styles>
-
   <DockPanel>
     <Menu DockPanel.Dock="Top">
       <MenuItem Header="_File">
@@ -55,9 +47,18 @@
           <WrapPanel>
             <StackPanel Spacing="5">
               <TextBlock Text="Buttons" FontWeight="Bold"/>
-              <Button>Enabled</Button>
-              <Button>Enabled</Button>
-              <Button Classes="controlcolored">Enabled</Button>
+              <Button ToolTip.Tip="This is a tooltip!">Enabled</Button>
+              <Button ToolTip.Tip="This is a super super super super super super super super long tooltip! It should wrap.">Enabled</Button>
+              <Button Classes="controlcolored" Content="Enabled">
+                  <Button.Flyout>
+					  <Flyout>
+						  <StackPanel>
+							  <TextBlock Text="Test"/>
+                              <Button>nyaa nyaa</Button>
+                          </StackPanel>
+                      </Flyout>
+                  </Button.Flyout>
+              </Button>
               <Button Classes="controlcolored">Enabled</Button>
               <Button IsEnabled="False">Disabled</Button>
               <TextBlock Text="Link Button"/>
@@ -66,8 +67,11 @@
             <StackPanel Margin="10,0,0,0" Spacing="5">
               <TextBlock Text="Text Boxes" FontWeight="Bold"/>
               <TextBox/>
-              <TextBox Watermark="Text box with watermark"/>
-              <TextBox Watermark="Disabled" IsEnabled="False"/>
+              <TextBox PlaceholderText="Text box with watermark"/>
+              <TextBox PlaceholderText="Disabled" IsEnabled="False"/>
+              <TextBlock Text="Dialogs" FontWeight="Bold"/>
+              <Button Click="ShowMessageDialog">Message dialog</Button>
+              <Button Click="ShowTextInputDialog">Text input dialog</Button>
             </StackPanel>
             <StackPanel Margin="10,0,0,0" Spacing="5">
               <TextBlock Text="Checkboxes" FontWeight="Bold"/>
@@ -114,6 +118,9 @@
         </StackPanel>
 
       </TabItem>
+    <TabItem Header="Test">
+		<Slider Height="500" Orientation="Vertical"/>
+    </TabItem>
     </TabControl>
   </DockPanel>
 
