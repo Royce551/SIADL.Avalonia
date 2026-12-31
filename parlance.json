@@ -1,0 +1,12 @@
+{
+  "name": "SIADL.Avalonia",
+  "subprojects": [
+    {
+      "name": "SIADL.Avalonia",
+      "type": "resx",
+      "path": "/SIADL.Avalonia/Properties/Resources.{lang}.resx",
+      "baseLang": "en",
+      "basePath": "/SIADL.Avalonia/Properties/Resources.resx"
+    }
+  ]
+}
